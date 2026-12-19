@@ -1,6 +1,6 @@
 """Offline Windows/Unix integration tests. Only isolated, simulated CLI commands run."""
 from pathlib import Path
-import tempfile, shutil, os, sys, subprocess, json
+import tempfile, shutil, os, sys, subprocess, json, shlex
 
 here = Path(__file__).resolve().parent
 win = os.name == 'nt'
@@ -25,7 +25,12 @@ with tempfile.TemporaryDirectory(prefix='LG setup test ') as folder:
     root = Path(folder)
     bin = root/'mock tools'; bin.mkdir()
     runtime = bin/('node.exe' if win else 'node')
-    shutil.copy2(node,runtime)
+    if win:
+        shutil.copy2(node,runtime)
+    else:
+        # Host runtimes can depend on libraries installed relative to their executable.
+        runtime.write_text("#!/bin/sh\nexec " + shlex.quote(node) + ' "$@"\n')
+        runtime.chmod(0o755)
     def make_cli(base,global_cli):
         modules=base/'node_modules/@webos-tools/cli'; scripts=modules/'bin'; scripts.mkdir(parents=True)
         (modules/'package.json').write_text('{"version":"3.2.6"}')
