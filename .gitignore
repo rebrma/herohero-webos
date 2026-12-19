@@ -1,0 +1,7 @@
+dist/
+installer/*.exe
+node_modules/
+__pycache__/
+*.ipk
+*.log
+.DS_Store

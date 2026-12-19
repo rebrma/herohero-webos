@@ -1,0 +1,7 @@
+{
+  "id": "com.community.heroherotv.service",
+  "services": [{
+    "name": "com.community.heroherotv.service",
+    "commands": [{"name": "query", "public": false}, {"name": "verify", "public": false}]
+  }]
+}
